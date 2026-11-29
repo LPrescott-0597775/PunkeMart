@@ -185,6 +185,33 @@
     box-shadow: 0 0 0 2px var(--ice-blue);
 }
 
+/* Inventory Update and Delete Buttons */
+.inventory-actions {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 5px;
+}
+
+/* ---------- INVENTORY ACTIONS ---------- */
+
+.inventory-actions {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 5px;
+}
+
+.order-table tbody tr:hover .inventory-actions .secondary-button {
+    background-color: var(--white);
+}
+
+.order-table tbody tr:hover .inventory-actions .secondary-button:hover {
+    background-color: var(--blue-dark);
+    color: var(--white);
+    border-color: var(--blue-dark);
+}
+
 /* ---------- MOBILE ---------- */
 
 @media (max-width: 900px) {
