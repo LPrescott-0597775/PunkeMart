@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Nov 30, 2026 at 07:25 PM
+-- Generation Time: Nov 30, 2026 at 07:29 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -61,6 +61,7 @@ CREATE TABLE `items` (
   `itemID` int(11) NOT NULL,
   `itemName` varchar(100) NOT NULL,
   `description` varchar(1000) NOT NULL,
+  `image` varchar(255) DEFAULT NULL,
   `price` decimal(10,2) NOT NULL,
   `stockOnHand` int(100) NOT NULL,
   `reorderStatus` tinyint(1) NOT NULL
@@ -70,17 +71,17 @@ CREATE TABLE `items` (
 -- Dumping data for table `items`
 --
 
-INSERT INTO `items` (`itemID`, `itemName`, `description`, `price`, `stockOnHand`, `reorderStatus`) VALUES
-(1, 'Punké Hacky', 'A standard-issue hacky sack for your Punké Pets. Great for playtime, bonding, and pretending you meant to kick it that way. ', 5.00, 10, 0),
-(2, 'Great Hacky', 'A high-performance hacky sack for your Punké Pets. Bigger claims, better branding, and absolutely no measurable improvement in hacky-ing.', 10.00, 5, 0),
-(3, 'Ultra Hacky', 'An ultra-performance hacky sack for your Punké Pets. Engineered for maximum hacky potential, whatever that means. Results may vary depending on how coordinated you and your Punké Pets are.', 15.00, 15, 0),
-(4, 'Vapor', 'A spray-on medicine for minor Punké Pet wounds. Restores 20% of their health, or at least makes them feel like someone is doing something about it.', 10.00, 2, 1),
-(5, 'Super Vapor', 'A super-strength spray-on medicine 50% of your Punké Pet\'s health. Twice the healing, twice the spraying, and still somehow not enough to fix everything.', 15.00, 10, 0),
-(6, 'Hyper Vapor', 'A hyper-strength spray-on that restores 100% of your Punké Pet\'s health. For when \"take it easy for a few days\" simply isn\'t an option.', 20.00, 5, 0),
-(7, 'The Purge', 'A powerful spray-on medicine that removes poison from your Punké Pet\'s system. Because sometimes your pet needs to detox, and sometimes they need to be dramatically sprayed with something.', 10.00, 4, 1),
-(8, 'The Cure', 'A spray-on medicine that cures your Punké Pet of paralysis. Because sometimes all you need is a little medication, a little patience, and approximately 45 minutes of Robert Smith singing about how sad everything is.', 15.00, 13, 0),
-(9, 'Healing Crystals', 'Well known in the alternative medicine circles, these amethyst-colored healing crystals will wake up any Punké Pets who have fainted and restore their health to 50% (if laid on their chest and the correct mantra is chanted 3 times).', 25.00, 1, 1),
-(10, 'Bailout Belt', 'A universally adjustable, black-and-white studded belt that lets you bail from any situation you no longer wish to participate in. Perfect for caves, dungeons, awkward social gatherings, and being perceived in public. Just buckle up and leave.', 25.00, 6, 0);
+INSERT INTO `items` (`itemID`, `itemName`, `description`, `image`, `price`, `stockOnHand`, `reorderStatus`) VALUES
+(1, 'Punké Hacky', 'A standard-issue hacky sack for your Punké Pets. Great for playtime, bonding, and pretending you meant to kick it that way. ', 'assets/images/punkehacky.png', 5.00, 10, 0),
+(2, 'Great Hacky', 'A high-performance hacky sack for your Punké Pets. Bigger claims, better branding, and absolutely no measurable improvement in hacky-ing.', 'assets/images/greathacky.png', 10.00, 5, 0),
+(3, 'Ultra Hacky', 'An ultra-performance hacky sack for your Punké Pets. Engineered for maximum hacky potential, whatever that means. Results may vary depending on how coordinated you and your Punké Pets are.', 'assets/images/ultrahacky.png', 15.00, 15, 0),
+(4, 'Vapor', 'A spray-on medicine for minor Punké Pet wounds. Restores 20% of their health, or at least makes them feel like someone is doing something about it.', 'assets/images/vapor.png', 10.00, 2, 1),
+(5, 'Super Vapor', 'A super-strength spray-on medicine 50% of your Punké Pet\'s health. Twice the healing, twice the spraying, and still somehow not enough to fix everything.', 'assets/images/supervapor.png', 15.00, 10, 0),
+(6, 'Hyper Vapor', 'A hyper-strength spray-on that restores 100% of your Punké Pet\'s health. For when \"take it easy for a few days\" simply isn\'t an option.', 'assets/images/hypervapor.png', 20.00, 5, 0),
+(7, 'The Purge', 'A powerful spray-on medicine that removes poison from your Punké Pet\'s system. Because sometimes your pet needs to detox, and sometimes they need to be dramatically sprayed with something.', 'assets/images/thepurge.png', 10.00, 4, 1),
+(8, 'The Cure', 'A spray-on medicine that cures your Punké Pet of paralysis. Because sometimes all you need is a little medication, a little patience, and approximately 45 minutes of Robert Smith singing about how sad everything is.', 'assets/images/thecure.png', 15.00, 13, 0),
+(9, 'Healing Crystals', 'Well known in the alternative medicine circles, these amethyst-colored healing crystals will wake up any Punké Pets who have fainted and restore their health to 50% (if laid on their chest and the correct mantra is chanted 3 times).', 'assets/images/healingcrystal.png', 25.00, 1, 1),
+(10, 'Bailout Belt', 'A universally adjustable, black-and-white studded belt that lets you bail from any situation you no longer wish to participate in. Perfect for caves, dungeons, awkward social gatherings, and being perceived in public. Just buckle up and leave.', 'assets/images/bailoutbelt.png', 25.00, 6, 0);
 
 -- --------------------------------------------------------
 
