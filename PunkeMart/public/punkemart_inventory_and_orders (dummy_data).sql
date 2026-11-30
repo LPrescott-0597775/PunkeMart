@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Nov 30, 2026 at 06:35 PM
+-- Generation Time: Nov 30, 2026 at 07:20 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -80,10 +80,7 @@ INSERT INTO `items` (`itemID`, `itemName`, `description`, `price`, `stockOnHand`
 (7, 'The Purge', 'A powerful spray-on medicine that removes poison from your Punké Pet\'s system. Because sometimes your pet needs to detox, and sometimes they need to be dramatically sprayed with something.', 10.00, 4, 1),
 (8, 'The Cure', 'A spray-on medicine that cures your Punké Pet of paralysis. Because sometimes all you need is a little medication, a little patience, and approximately 45 minutes of Robert Smith singing about how sad everything is.', 15.00, 13, 0),
 (9, 'Healing Crystals', 'Well known in the alternative medicine circles, these amethyst-colored healing crystals will wake up any Punké Pets who have fainted and restore their health to 50% (if laid on their chest and the correct mantra is chanted 3 times).', 25.00, 1, 1),
-(10, 'Bailout Belt', 'A universally adjustable, black-and-white studded belt that lets you bail from any situation you no longer wish to participate in. Perfect for caves, dungeons, awkward social gatherings, and being perceived in public. Just buckle up and leave.', 25.00, 6, 0),
-(11, 'HairDie', 'Green hair dye that provides enough personal space for up to 100 steps. Just one application is scientifically proven to make strangers think, \"Can I really just walk up to them?\" ', 12.50, 12, 0),
-(12, 'Super HairDie', 'Periwinkle hair dye with extra-repelling power. Perfect for Punké Pets who prefer a little more personal space and aren\'t afraid to make it everyone\'s problem. Now with twice the \"I\'m probably not approachable\" energy.', 16.99, 19, 0),
-(13, 'Max HairDie', 'Maximum-strength golden-orange hair dye for Punké Pets who have achieved a level of unnatural hair color that commands respect, fear, and occasionally a compliment from a stranger in a grocery store.', 17.90, 1, 1);
+(10, 'Bailout Belt', 'A universally adjustable, black-and-white studded belt that lets you bail from any situation you no longer wish to participate in. Perfect for caves, dungeons, awkward social gatherings, and being perceived in public. Just buckle up and leave.', 25.00, 6, 0);
 
 -- --------------------------------------------------------
 
