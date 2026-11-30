@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Oct 15, 2026 at 09:40 PM
+-- Generation Time: Nov 30, 2026 at 06:35 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -107,7 +107,7 @@ CREATE TABLE `orderitems` (
 CREATE TABLE `orders` (
   `orderID` int(11) NOT NULL,
   `customerID` int(100) NOT NULL,
-  `orderitemID` int(11) NOT NULL,
+  `orderitemID` int(11) DEFAULT NULL,
   `orderTotal` decimal(65,2) NOT NULL,
   `paymentType` varchar(100) NOT NULL,
   `datePlaced` date NOT NULL,
@@ -168,7 +168,7 @@ ALTER TABLE `items`
 -- AUTO_INCREMENT for table `orderitems`
 --
 ALTER TABLE `orderitems`
-  MODIFY `orderitemID` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `orderitemID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `orders`
