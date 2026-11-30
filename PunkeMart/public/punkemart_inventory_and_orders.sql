@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Nov 30, 2026 at 07:24 PM
+-- Generation Time: Nov 30, 2026 at 07:29 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -53,6 +53,7 @@ CREATE TABLE `items` (
   `itemID` int(11) NOT NULL,
   `itemName` varchar(100) NOT NULL,
   `description` varchar(1000) NOT NULL,
+  `image` varchar(255) DEFAULT NULL,
   `price` decimal(10,2) NOT NULL,
   `stockOnHand` int(100) NOT NULL,
   `reorderStatus` tinyint(1) NOT NULL
