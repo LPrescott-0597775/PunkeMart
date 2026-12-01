@@ -12,4 +12,3 @@ $ordersController = new OrdersController($ordersDB);
 $orders = $ordersController->handleRequest();
 
 require_once __DIR__ . '/orders_view.php';
-?>
