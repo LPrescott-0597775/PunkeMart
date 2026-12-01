@@ -1,19 +1,30 @@
 <?php
-// Same helper-function approach used in the class CRUD examples.
-function clean($key, $type = 'string')
+// ------------------------------
+// Helper functions
+// ------------------------------
+function clean($key, $type = 'string', $src = INPUT_POST)
 {
-    $value = $_POST[$key] ?? '';
-    if (is_array($value)) return '';
-    $value = trim($value);
+    $filter = FILTER_UNSAFE_RAW;
+    $options = 0;
 
-    if ($type === 'int') return filter_var($value, FILTER_SANITIZE_NUMBER_INT);
-    if ($type === 'float') return filter_var($value, FILTER_SANITIZE_NUMBER_FLOAT, FILTER_FLAG_ALLOW_FRACTION);
-    if ($type === 'email') return filter_var($value, FILTER_SANITIZE_EMAIL);
-    return trim($value);
+    if ($type === 'email') {
+        $filter = FILTER_SANITIZE_EMAIL;
+    } elseif ($type === 'url') {
+        $filter = FILTER_SANITIZE_URL;
+    } elseif ($type === 'int') {
+        $filter = FILTER_SANITIZE_NUMBER_INT;
+    } elseif ($type === 'float') {
+        $filter = FILTER_SANITIZE_NUMBER_FLOAT;
+        $options = FILTER_FLAG_ALLOW_FRACTION;
+    }
+
+    $value = filter_input($src, $key, $filter, $options);
+
+    return trim($value ?? '');
 }
 
-function esc($value)
+function esc($val)
 {
-    return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
+    return htmlspecialchars((string)$val, ENT_QUOTES, 'UTF-8');
 }
 ?>
