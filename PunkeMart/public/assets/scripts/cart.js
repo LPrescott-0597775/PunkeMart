@@ -1,4 +1,3 @@
-
 // 1. GET THE CURRENT CART
 
 function getCart() {
@@ -75,7 +74,7 @@ function addToCart(itemNumber, itemName, price, quantity = 1, image = "") {
     saveCart(cart);
 
     // Take the customer to the cart page
-    window.location.href = "cart.html";
+    window.location.href = "cart.php";
 
 }
 
@@ -154,7 +153,7 @@ function displayCart() {
 
     // If this page doesn't have a cart,
     // stop the function.
-    // This allows cart.js to also be loaded on shop.html.
+    // This allows cart.js to also be loaded on shop.php.
     if (!cartContainer) {
         return;
     }
@@ -341,7 +340,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             }
 
-            window.location.href = "checkout.html";
+            window.location.href = "checkout.php";
 
         });
 
