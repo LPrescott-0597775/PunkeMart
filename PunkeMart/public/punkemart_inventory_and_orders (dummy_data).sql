@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Nov 30, 2026 at 07:29 PM
+-- Generation Time: Dec 01, 2026 at 05:45 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -36,20 +36,24 @@ CREATE TABLE `customers` (
   `shAddress` varchar(100) NOT NULL,
   `shCity` varchar(100) NOT NULL,
   `shState` varchar(20) NOT NULL,
-  `shZip` int(7) NOT NULL,
+  `shZip` char(5) NOT NULL,
+  `biFirstName` varchar(100) NOT NULL,
+  `biLastName` varchar(100) NOT NULL,
+  `biEmail` varchar(100) NOT NULL,
+  `biPhone` bigint(11) NOT NULL,
   `biAddress` varchar(100) NOT NULL,
   `biCity` varchar(100) NOT NULL,
   `biState` varchar(20) NOT NULL,
-  `biZip` int(6) NOT NULL
+  `biZip` char(5) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 
 --
 -- Dumping data for table `customers`
 --
 
-INSERT INTO `customers` (`customerID`, `lastName`, `firstName`, `email`, `phone`, `shAddress`, `shCity`, `shState`, `shZip`, `biAddress`, `biCity`, `biState`, `biZip`) VALUES
-(1, 'Galar', 'Marnie', 'marnie@teamyellcom', 5555555550, '1654 Morpeko Way', 'Spikemuth', 'NH', 3755, '1654 Morpeko Way', 'Spikemuth', 'NH', 3755),
-(2, 'Galar', 'Piers', 'piers@teamyell.com', 5555555551, '1654 Morpeko Way', 'Spikemuth', 'NH', 3755, '1654 Morpeko Way', 'Spikemuth', 'NH', 3755);
+INSERT INTO `customers` (`customerID`, `lastName`, `firstName`, `email`, `phone`, `shAddress`, `shCity`, `shState`, `shZip`, `biFirstName`, `biLastName`, `biEmail`, `biPhone`, `biAddress`, `biCity`, `biState`, `biZip`) VALUES
+(1, 'Galar', 'Marnie', 'marnie@teamyell.com', 5555555550, '1654 Morpeko Way', 'Spikemuth', 'NH', '03755', 'Marnie', 'Galar', 'marnie@teamyellcom', 5555555550, '1654 Morpeko Way', 'Spikemuth', 'NH', '03755'),
+(2, 'Galar', 'Piers', 'piers@teamyell.com', 5555555551, '1654 Morpeko Way', 'Spikemuth', 'NH', '03755', 'Piers', 'Galar', 'piers@teamyell.com', 5555555551, '1654 Morpeko Way', 'Spikemuth', 'NH', '03755');
 
 -- --------------------------------------------------------
 
@@ -73,10 +77,10 @@ CREATE TABLE `items` (
 
 INSERT INTO `items` (`itemID`, `itemName`, `description`, `image`, `price`, `stockOnHand`, `reorderStatus`) VALUES
 (1, 'Punké Hacky', 'A standard-issue hacky sack for your Punké Pets. Great for playtime, bonding, and pretending you meant to kick it that way. ', 'assets/images/punkehacky.png', 5.00, 10, 0),
-(2, 'Great Hacky', 'A high-performance hacky sack for your Punké Pets. Bigger claims, better branding, and absolutely no measurable improvement in hacky-ing.', 'assets/images/greathacky.png', 10.00, 5, 0),
+(2, 'Great Hacky', 'A high-performance hacky sack for your Punké Pets. Bigger claims, better branding, and absolutely no measurable improvement in hacky-ing.', 'assets/images/greathacky.png', 10.00, 3, 0),
 (3, 'Ultra Hacky', 'An ultra-performance hacky sack for your Punké Pets. Engineered for maximum hacky potential, whatever that means. Results may vary depending on how coordinated you and your Punké Pets are.', 'assets/images/ultrahacky.png', 15.00, 15, 0),
 (4, 'Vapor', 'A spray-on medicine for minor Punké Pet wounds. Restores 20% of their health, or at least makes them feel like someone is doing something about it.', 'assets/images/vapor.png', 10.00, 2, 1),
-(5, 'Super Vapor', 'A super-strength spray-on medicine 50% of your Punké Pet\'s health. Twice the healing, twice the spraying, and still somehow not enough to fix everything.', 'assets/images/supervapor.png', 15.00, 10, 0),
+(5, 'Super Vapor', 'A super-strength spray-on medicine 50% of your Punké Pet\'s health. Twice the healing, twice the spraying, and still somehow not enough to fix everything.', 'assets/images/supervapor.png', 15.00, 9, 0),
 (6, 'Hyper Vapor', 'A hyper-strength spray-on that restores 100% of your Punké Pet\'s health. For when \"take it easy for a few days\" simply isn\'t an option.', 'assets/images/hypervapor.png', 20.00, 5, 0),
 (7, 'The Purge', 'A powerful spray-on medicine that removes poison from your Punké Pet\'s system. Because sometimes your pet needs to detox, and sometimes they need to be dramatically sprayed with something.', 'assets/images/thepurge.png', 10.00, 4, 1),
 (8, 'The Cure', 'A spray-on medicine that cures your Punké Pet of paralysis. Because sometimes all you need is a little medication, a little patience, and approximately 45 minutes of Robert Smith singing about how sad everything is.', 'assets/images/thecure.png', 15.00, 13, 0),
@@ -96,6 +100,14 @@ CREATE TABLE `orderitems` (
   `quantity` int(100) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 
+--
+-- Dumping data for table `orderitems`
+--
+
+INSERT INTO `orderitems` (`orderitemID`, `orderID`, `itemID`, `quantity`) VALUES
+(2, 1, 2, 2),
+(3, 1, 5, 1);
+
 -- --------------------------------------------------------
 
 --
@@ -113,6 +125,13 @@ CREATE TABLE `orders` (
   `carrier` int(100) DEFAULT NULL,
   `dateDelivery` date DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
+
+--
+-- Dumping data for table `orders`
+--
+
+INSERT INTO `orders` (`orderID`, `customerID`, `orderitemID`, `orderTotal`, `paymentType`, `datePlaced`, `trackingID`, `carrier`, `dateDelivery`) VALUES
+(1, 1, 2, 35.00, 'Paypal', '2026-11-30', NULL, NULL, NULL);
 
 --
 -- Indexes for dumped tables
@@ -166,13 +185,13 @@ ALTER TABLE `items`
 -- AUTO_INCREMENT for table `orderitems`
 --
 ALTER TABLE `orderitems`
-  MODIFY `orderitemID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `orderitemID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `orders`
 --
 ALTER TABLE `orders`
-  MODIFY `orderID` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `orderID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- Constraints for dumped tables
