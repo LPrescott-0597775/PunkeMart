@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Nov 30, 2026 at 07:29 PM
+-- Generation Time: Dec 01, 2026 at 05:46 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -36,11 +36,15 @@ CREATE TABLE `customers` (
   `shAddress` varchar(100) NOT NULL,
   `shCity` varchar(100) NOT NULL,
   `shState` varchar(20) NOT NULL,
-  `shZip` int(7) NOT NULL,
+  `shZip` char(5) NOT NULL,
+  `biFirstName` varchar(100) NOT NULL,
+  `biLastName` varchar(100) NOT NULL,
+  `biEmail` varchar(100) NOT NULL,
+  `biPhone` bigint(11) NOT NULL,
   `biAddress` varchar(100) NOT NULL,
   `biCity` varchar(100) NOT NULL,
   `biState` varchar(20) NOT NULL,
-  `biZip` int(6) NOT NULL
+  `biZip` char(5) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 
 -- --------------------------------------------------------
