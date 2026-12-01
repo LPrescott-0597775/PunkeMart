@@ -35,6 +35,17 @@ document.addEventListener("DOMContentLoaded", function () {
             ? Number(quantityInput.value)
             : 1;
 
+            if (!Number.isInteger(quantity) || quantity < 1) {
+                alert("Please enter a valid quantity.");
+                return;
+}
+
+            if (quantity > Number(quantityInput.max)) {
+                alert("The requested quantity exceeds available stock.");
+             return;
+}
+
+
         /* ADD ITEM TO CART */
         addToCart(
             productId,
