@@ -26,13 +26,14 @@
 
             <div class="nav-mobile">
                 <a href="orders.php">View Orders</a>
+                <a href="customers.php">View Customers</a>
                 <a href="inventory.php">View Inventory</a>
                 <a href="reorder.php">Re-Order Inventory</a>
-                <a href="index.html">Return to Public Site</a>
+                <a href="index.php">Return to Public Site</a>
             </div>
         </nav>
 
-        <a href="admin_home.html" class="logo">
+        <a href="admin_home.php" class="logo">
             <img src="assets/images/punkemart.svg" alt="PunkéMart">
         </a>
     </header>
@@ -57,8 +58,13 @@
         <section class="add-custom-reorder-section">
             <h3>Add Inventory Item</h3>
 
-            <form method="post" action="<?= esc($_SERVER['PHP_SELF']); ?>">
+            <form method="post" action="<?= esc($_SERVER['PHP_SELF']); ?>" enctype="multipart/form-data">
                 <div class="checkout-form-grid">
+
+                    <div class="form-field full-width">
+                        <label for="image">Item Photo</label>
+                        <input id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp" required>
+                    </div>
 
                     <div class="form-field">
                         <label for="itemName">Item Name</label>
@@ -103,6 +109,7 @@
                 <thead>
                     <tr>
                         <th>ID</th>
+                        <th>Photo</th>
                         <th>Item</th>
                         <th>Description</th>
                         <th>Price</th>
@@ -115,13 +122,16 @@
                 <tbody>
                     <?php if (!$items): ?>
                         <tr>
-                            <td colspan="7">No inventory items have been added yet.</td>
+                            <td colspan="8">No inventory items have been added yet.</td>
                         </tr>
                     <?php endif; ?>
 
                     <?php foreach ($items as $item): ?>
                         <tr>
                             <td><?= esc($item['itemID']); ?></td>
+                            <td><?php if (!empty($item['image'])): ?>
+                                <img src="<?= esc($item['image']); ?>"alt="<?= esc($item['itemName']); ?>" class="inventory-image">
+                                <?php else: ?>No image<?php endif; ?></td>
                             <td><?= esc($item['itemName']); ?></td>
                             <td><?= esc($item['description']); ?></td>
                             <td>$<?= number_format((float)$item['price'], 2); ?></td>
@@ -130,10 +140,15 @@
 
                             <td>
                                 <!-- Update and Delete Inventory Items -->
-                                <form method="post" action="<?= esc($_SERVER['PHP_SELF']); ?>" class="inventory-edit-form">
+                                <form method="post" action="<?= esc($_SERVER['PHP_SELF']); ?>" enctype="multipart/form-data" class="inventory-edit-form">
 
                                     <input type="hidden" name="itemID" value="<?= esc($item['itemID']); ?>">
+                                    <label>
+                                        Replace Photo
+                                        <input name="image" type="file" accept="image/jpeg,image/png,image/webp">
+                                    </label><br>
 
+                                    
                                     <label>
                                         Name
                                         <input name="itemName" value="<?= esc($item['itemName']); ?>" required>
@@ -152,7 +167,7 @@
 
                                     <label>
                                         Stock
-                                        <input name="stockOnHand" type="number" min="0"
+                                        <input name="stockOnHand" type="number" min="0" step="1"
                                             value="<?= esc($item['stockOnHand']); ?>" required>
                                     </label><br>
 
