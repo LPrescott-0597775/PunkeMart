@@ -9,82 +9,65 @@ class OrdersDB
         $this->conn = $connection;
     }
 
-    // CREATE: Create an order and its first order-item record.
-    public function createOrder($customerID, $itemID, $quantity, $paymentType, $datePlaced)
-    {
-        try {
-            // Find the price of the selected item.
-            $itemStmt = $this->conn->prepare(
-                'SELECT price FROM items WHERE itemID = :itemID'
-            );
-            $itemStmt->bindParam(':itemID', $itemID, PDO::PARAM_INT);
-            $itemStmt->execute();
+   // CREATE: save a new order.
+public function createOrder($customerID, $cart, $orderTotal, $paymentType, $datePlaced)
+{
+    try {
+        // Create the order header.
+        $orderStmt = $this->conn->prepare(
+            'INSERT INTO orders
+             (customerID, orderitemID, orderTotal, paymentType, datePlaced)
+             VALUES (:customerID, NULL, :total, :paymentType, :datePlaced)'
+        );
 
-            $selectedItem = $itemStmt->fetch();
+        $orderStmt->bindParam(':customerID', $customerID, PDO::PARAM_INT);
+        $orderStmt->bindParam(':total', $orderTotal);
+        $orderStmt->bindParam(':paymentType', $paymentType);
+        $orderStmt->bindParam(':datePlaced', $datePlaced);
+        $orderStmt->execute();
 
-            if (!$selectedItem) {
-                throw new Exception('The selected item does not exist.');
-            }
+        $newOrderID = (int)$this->conn->lastInsertId();
 
-            // Calculate the order total.
-            $orderTotal = (float)$selectedItem['price'] * (int)$quantity;
+        // Create the order's item details.
+        $orderItemStmt = $this->conn->prepare(
+            'INSERT INTO orderitems (orderID, itemID, quantity)
+             VALUES (:orderID, :itemID, :quantity)'
+        );
 
-            // Use a transaction so the order and its detail are saved together.
-            $this->conn->beginTransaction();
+        $firstOrderItemID = null;
 
-            // Create the order header.
-            $orderStmt = $this->conn->prepare(
-                'INSERT INTO orders
-                 (customerID, orderitemID, orderTotal, paymentType, datePlaced)
-                 VALUES (:customerID, NULL, :total, :paymentType, :datePlaced)'
-            );
-
-            $orderStmt->bindParam(':customerID', $customerID, PDO::PARAM_INT);
-            $orderStmt->bindParam(':total', $orderTotal);
-            $orderStmt->bindParam(':paymentType', $paymentType);
-            $orderStmt->bindParam(':datePlaced', $datePlaced);
-            $orderStmt->execute();
-
-            $newOrderID = $this->conn->lastInsertId();
-
-            // Create the order's item detail.
-            $orderItemStmt = $this->conn->prepare(
-                'INSERT INTO orderitems (orderID, itemID, quantity)
-                 VALUES (:orderID, :itemID, :quantity)'
-            );
+        foreach ($cart as $item) {
+            $itemID = $item['itemID'];
+            $quantity = $item['quantity'];
 
             $orderItemStmt->bindParam(':orderID', $newOrderID, PDO::PARAM_INT);
             $orderItemStmt->bindParam(':itemID', $itemID, PDO::PARAM_INT);
             $orderItemStmt->bindParam(':quantity', $quantity, PDO::PARAM_INT);
             $orderItemStmt->execute();
 
-            $newOrderItemID = $this->conn->lastInsertId();
-
-            // Update the order with the ID of its first detail row.
-            $linkStmt = $this->conn->prepare(
-                'UPDATE orders
-                 SET orderitemID = :orderitemID
-                 WHERE orderID = :orderID'
-            );
-
-            $linkStmt->bindParam(':orderitemID', $newOrderItemID, PDO::PARAM_INT);
-            $linkStmt->bindParam(':orderID', $newOrderID, PDO::PARAM_INT);
-            $linkStmt->execute();
-
-            $this->conn->commit();
-
-            return $newOrderID;
-
-        } catch (Throwable $e) {
-            if ($this->conn->inTransaction()) {
-                $this->conn->rollBack();
+            if ($firstOrderItemID === null) {
+                $firstOrderItemID = (int)$this->conn->lastInsertId();
             }
-
-            error_log("Database error in createOrder: " . $e->getMessage());
-            throw $e;
         }
-    }
 
+        // Update the order with the ID of its first detail row.
+        $linkStmt = $this->conn->prepare(
+            'UPDATE orders
+             SET orderitemID = :orderitemID
+             WHERE orderID = :orderID'
+        );
+
+        $linkStmt->bindParam(':orderitemID', $firstOrderItemID, PDO::PARAM_INT);
+        $linkStmt->bindParam(':orderID', $newOrderID, PDO::PARAM_INT);
+        $linkStmt->execute();
+
+        return $newOrderID;
+
+    } catch (PDOException $e) {
+        error_log("Database error in createOrder: " . $e->getMessage());
+        throw $e;
+    }
+}
     // READ: Retrieve all customers for the customer dropdown.
     public function getAllCustomers()
     {
