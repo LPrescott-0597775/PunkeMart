@@ -27,6 +27,7 @@
 
                 <div class="nav-mobile">
                     <a href="orders.php">View Orders</a>
+                    <a href="customers.php">View Customers</a>
                     <a href="inventory.php">View Inventory</a>
                     <a href="reorder.php">Re-Order Inventory</a>
                     <a href="index.html">Return to Public Site</a>
@@ -134,7 +135,8 @@
 
                                 <td>
 
-                                    <form method="post" action="<?= esc($_SERVER['PHP_SELF']); ?>">
+                                    <form method="post" action="<?= esc($_SERVER['PHP_SELF']); ?>"
+                                        class="order-edit-form">
 
                                         <input
                                             type="hidden"
