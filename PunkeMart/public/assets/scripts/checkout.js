@@ -9,9 +9,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const confirmationModal =
         document.querySelector("#order-confirmation");
 
-    const confirmationNumber =
-        document.querySelector("#confirmation-number");
-
     const closeConfirmation =
         document.querySelector("#close-confirmation");
 
@@ -23,14 +20,7 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
     }
 
-
-    /* ---------- CALCULATE ORDER TOTAL ---------- */
-
-    const savedCart = localStorage.getItem("cart");
-
-    const cart = savedCart
-        ? JSON.parse(savedCart)
-        : [];
+    const cart = getCart();
 
     let total = 0;
 
@@ -60,6 +50,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 "email"
             ];
 
+
             fields.forEach(function (field) {
 
                 const shippingField =
@@ -71,6 +62,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     document.querySelector(
                         "#billing-" + field
                     );
+
 
                 if (shippingField && billingField) {
                     billingField.value =
@@ -85,94 +77,25 @@ document.addEventListener("DOMContentLoaded", function () {
 
     /* ---------- PLACE ORDER ---------- */
 
-    checkoutForm.addEventListener(
-        "submit",
-        async function (event) {
+    checkoutForm.addEventListener("submit", function (event) {
 
+        if (!validateCheckout()) {
             event.preventDefault();
-
-            // Validate the checkout information
-            if (!validateCheckout()) {
-                return;
-            }
-
-            // Retrieve the current shopping cart
-            const cart = getCart();
-
-            if (!cart.length) {
-                alert("Your cart is empty.");
-                return;
-            }
-
-            // Prevent multiple order submissions
-            const button = checkoutForm.querySelector(
-                'button[type="submit"]'
-            );
-
-            if (button.disabled) {
-                return;
-            }
-
-            button.disabled = true;
-
-            try {
-
-                // Collect shipping, billing, and payment information
-                const data = new FormData(checkoutForm);
-
-                // Add the cart items and quantities
-                data.append(
-                    "cart",
-                    JSON.stringify(
-                        cart.map(item => ({
-                            itemID: Number(item.number),
-                            quantity: Number(item.quantity)
-                        }))
-                    )
-                );
-
-                // Send the order information to PHP
-                const response = await fetch(
-                    "checkout_submit.php",
-                    {
-                        method: "POST",
-                        body: data
-                    }
-                );
-
-                // Read the response from PHP
-                const result = await response.json();
-
-                // Check whether the order was saved
-                if (!response.ok || !result.success) {
-                    throw new Error(
-                        result.message || "Could not save order."
-                    );
-                }
-
-                // Display the actual database order ID
-                confirmationNumber.textContent =
-                    "PM-" + result.orderID;
-
-                // Clear the completed shopping cart
-                clearCompletedCart();
-
-                // Display the confirmation popup
-                confirmationModal.hidden = false;
-
-            } catch (error) {
-
-                alert(
-                    error.message || "Could not save order."
-                );
-
-                // Allow the customer to try again
-                button.disabled = false;
-
-            }
-
+            return;
         }
-    );
+
+        const cart = getCart();
+
+        if (cart.length === 0) {
+            event.preventDefault();
+            alert("Your shopping cart is empty.");
+            return;
+        }
+
+        document.getElementById("cart-data").value =
+            JSON.stringify(cart);
+
+    });
 
 
     /* ---------- CHECKOUT VALIDATION ---------- */
@@ -198,7 +121,6 @@ document.addEventListener("DOMContentLoaded", function () {
             "billing-email"
         ];
 
-
         // Every field must have a value
 
         for (const fieldId of requiredFields) {
@@ -208,9 +130,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             if (!field || field.value.trim() === "") {
 
-                alert(
-                    "Please complete all shipping and billing fields."
-                );
+                alert("Please complete all shipping and billing fields.");
 
                 if (field) {
                     field.focus();
@@ -304,22 +224,22 @@ document.addEventListener("DOMContentLoaded", function () {
             return false;
         }
 
+
         return true;
     }
 
 
-    /* ---------- CLOSE CONFIRMATION ---------- */
+    /* ---------- ORDER CONFIRMATION ---------- */
 
-    closeConfirmation.addEventListener(
-        "click",
-        function () {
+    if (confirmationModal) {
+        clearCompletedCart();
+    }
 
-            clearCompletedCart();
-
-            window.location.href = "index.html";
-
-        }
-    );
+    if (closeConfirmation) {
+        closeConfirmation.addEventListener("click", function () {
+            window.location.href = "index.php";
+        });
+    }
 
 
     /* ---------- CLEAR CART ---------- */
