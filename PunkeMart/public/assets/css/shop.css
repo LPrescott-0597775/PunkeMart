@@ -1,3 +1,4 @@
+
 /* ---------- PRODUCT GRID ---------- */
 
 .product-grid {
@@ -30,6 +31,7 @@
         box-shadow .2s ease,
         border-color .2s ease;
 }
+
 .product-card.low-stock {
     border: 2px solid #e74c3c;
     background-color: #fdf2f2;
@@ -79,13 +81,6 @@
 }
 
 
-/* ---------- SIZE SELECTOR ---------- */
-
-.product-card select {
-    width: 100%;
-}
-
-
 /* ---------- QUANTITY ---------- */
 
 .number {
@@ -124,6 +119,8 @@
 
     color: var(--gray);
 }
+
+
 /* ---------- REORDER TABLE FORMATTING ---------- */
 
 .order-table {
@@ -167,6 +164,8 @@
 .order-table tbody tr:hover {
     background-color: var(--ice-blue);
 }
+
+
 /* ---------- REORDER TABLE INPUTS ---------- */
 
 .order-table input.reorder-input {
@@ -185,7 +184,42 @@
     box-shadow: 0 0 0 2px var(--ice-blue);
 }
 
-/* Inventory Update and Delete Buttons */
+
+/* ---------- INVENTORY EDIT FORM ---------- */
+
+.inventory-edit-form {
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+    min-width: 240px;
+}
+
+.inventory-edit-form label {
+    display: flex;
+    flex-direction: column;
+    gap: .3rem;
+    font-size: .85rem;
+    font-weight: bold;
+}
+
+.inventory-edit-form input:not([type="checkbox"]) {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.inventory-edit-form label:has(input[type="checkbox"]) {
+    flex-direction: row;
+    align-items: center;
+    gap: .5rem;
+}
+
+.inventory-edit-form br {
+    display: none;
+}
+
+
+/* ---------- ADMIN ACTION BUTTONS ---------- */
+
 .inventory-actions {
     display: flex;
     flex-direction: row;
@@ -193,24 +227,91 @@
     gap: 5px;
 }
 
-/* ---------- INVENTORY ACTIONS ---------- */
-
-.inventory-actions {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: nowrap;
-    gap: 5px;
-}
-
-.order-table tbody tr:hover .inventory-actions .secondary-button {
+/* Maintain button visibility when hovering over a table row */
+.order-table tbody tr:hover .inventory-actions .secondary-button,
+.order-table tbody tr:hover .customer-edit-form .secondary-button,
+.order-table tbody tr:hover .order-edit-form .secondary-button {
     background-color: var(--white);
 }
 
-.order-table tbody tr:hover .inventory-actions .secondary-button:hover {
+/* Highlight buttons when hovering directly over them */
+.order-table tbody tr:hover .inventory-actions .secondary-button:hover,
+.order-table tbody tr:hover .customer-edit-form .secondary-button:hover,
+.order-table tbody tr:hover .order-edit-form .secondary-button:hover {
     background-color: var(--blue-dark);
     color: var(--white);
     border-color: var(--blue-dark);
 }
+
+
+/* Inventory product images */
+.inventory-image {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+}
+
+
+/* ---------- CUSTOMER AND ORDER EDIT FORMS ---------- */
+
+.customer-edit-form,
+.order-edit-form {
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+    min-width: 240px;
+}
+
+/* Stack labels above input fields */
+.customer-edit-form label,
+.order-edit-form label {
+    display: flex;
+    flex-direction: column;
+    gap: .3rem;
+    font-size: .85rem;
+    font-weight: bold;
+}
+
+/* Consistent input widths */
+.customer-edit-form input,
+.order-edit-form input,
+.order-edit-form select {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Remove unnecessary line breaks */
+.customer-edit-form br,
+.order-edit-form br {
+    display: none;
+}
+
+/* Customer edit dropdown */
+.order-table .customer-row summary {
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.customer-edit-form {
+    margin-top: 1rem;
+}
+
+/* Customer form section headings */
+.customer-edit-form h4 {
+    margin: .75rem 0 .25rem;
+}
+
+/* Align customer information at the top */
+.order-table .customer-row td {
+    vertical-align: top;
+}
+
+/* Customer update button */
+.customer-edit-form .action-button {
+    width: 100%;
+    margin-top: .5rem;
+}
+
 
 /* ---------- MOBILE ---------- */
 
@@ -235,6 +336,8 @@
     }
 
 }
+
+
 /* ---------- CART ACTIONS ---------- */
 
 .cart-actions {
@@ -282,6 +385,7 @@
     border-color: var(--ice-blue);
 }
 
+
 /* ---------- CART ITEMS ---------- */
 
 .cart-item {
@@ -322,6 +426,7 @@
     margin: 0;
     color: var(--charcoal);
 }
+
 #no-reorders-msg {
     display: none; /* Hidden by default */
     width: 100%;
@@ -344,6 +449,7 @@
     display: none !important;
 }
 
+
 /* ---------- CHECKOUT ---------- */
 
 #checkout-form {
@@ -364,7 +470,6 @@
 }
 
 
-
 /* ---------- CHECKOUT HEADING ---------- */
 
 .checkout-heading {
@@ -379,7 +484,6 @@
 .checkout-heading h2 {
     margin: 0;
 }
-
 
 
 /* ---------- FORM GRID ---------- */
@@ -416,7 +520,6 @@
 .form-field input {
     width: 100%;
 }
-
 
 
 /* ---------- PAYMENT METHODS ---------- */
@@ -505,7 +608,6 @@
 }
 
 
-
 /* ---------- ORDER CONFIRMATION ---------- */
 
 .order-modal {
@@ -590,7 +692,6 @@
 
     letter-spacing: .12em;
 }
-
 
 
 /* ---------- CHECKOUT RESPONSE ---------- */
