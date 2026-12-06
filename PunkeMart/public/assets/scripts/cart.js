@@ -74,7 +74,7 @@ function addToCart(itemNumber, itemName, price, quantity = 1, image = "") {
     saveCart(cart);
 
     // Take the customer to the cart page
-    window.location.href = "cart.php";
+    window.location.href = "index.php?page=cart";
 
 }
 
@@ -339,8 +339,8 @@ document.addEventListener("DOMContentLoaded", function () {
                 return;
 
             }
-
-            window.location.href = "checkout.php";
+            // Redirect to checkout using the MVC router
+            window.location.href = "index.php?page=checkout";
 
         });
 

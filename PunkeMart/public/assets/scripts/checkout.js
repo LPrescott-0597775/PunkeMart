@@ -237,7 +237,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (closeConfirmation) {
         closeConfirmation.addEventListener("click", function () {
-            window.location.href = "index.php";
+            // Return the customer to the homepage after checkout.
+            window.location.href = "index.php?page=home";
         });
     }
 

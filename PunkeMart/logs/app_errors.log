@@ -1,0 +1,76 @@
+[06-Dec-2026 04:24:51 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\PunkeMart-main\PunkeMart\public/index_controller.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\PunkeMart-main\PunkeMart\public\index.php on line 11
+[06-Dec-2026 04:24:51 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\PunkeMart-main\PunkeMart\public/index_controller.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\PunkeMart-main\PunkeMart\public\index.php:11
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\PunkeMart-main\PunkeMart\public\index.php on line 11
+[06-Dec-2026 04:37:31 Europe/Berlin] PHP Warning:  Undefined variable $adminRoutes in C:\xampp\htdocs\PunkeMart-main\PunkeMart\app\views\partials\header.php on line 3
+[06-Dec-2026 04:37:31 Europe/Berlin] PHP Fatal error:  Uncaught TypeError: in_array(): Argument #2 ($haystack) must be of type array, null given in C:\xampp\htdocs\PunkeMart-main\PunkeMart\app\views\partials\header.php:3
+Stack trace:
+#0 C:\xampp\htdocs\PunkeMart-main\PunkeMart\app\views\partials\header.php(3): in_array('home', NULL, true)
+#1 C:\xampp\htdocs\PunkeMart-main\PunkeMart\app\views\HomeView.php(16): require('C:\\xampp\\htdocs...')
+#2 C:\xampp\htdocs\PunkeMart-main\PunkeMart\public\index.php(27): require_once('C:\\xampp\\htdocs...')
+#3 {main}
+  thrown in C:\xampp\htdocs\PunkeMart-main\PunkeMart\app\views\partials\header.php on line 3
+[06-Dec-2026 04:37:59 Europe/Berlin] PHP Warning:  Undefined variable $adminRoutes in C:\xampp\htdocs\PunkeMart-main\PunkeMart\app\views\partials\header.php on line 3
+[06-Dec-2026 04:37:59 Europe/Berlin] PHP Fatal error:  Uncaught TypeError: in_array(): Argument #2 ($haystack) must be of type array, null given in C:\xampp\htdocs\PunkeMart-main\PunkeMart\app\views\partials\header.php:3
+Stack trace:
+#0 C:\xampp\htdocs\PunkeMart-main\PunkeMart\app\views\partials\header.php(3): in_array('home', NULL, true)
+#1 C:\xampp\htdocs\PunkeMart-main\PunkeMart\app\views\HomeView.php(16): require('C:\\xampp\\htdocs...')
+#2 C:\xampp\htdocs\PunkeMart-main\PunkeMart\public\index.php(27): require_once('C:\\xampp\\htdocs...')
+#3 {main}
+  thrown in C:\xampp\htdocs\PunkeMart-main\PunkeMart\app\views\partials\header.php on line 3
+[06-Dec-2026 04:38:24 Europe/Berlin] PHP Warning:  Undefined variable $adminRoutes in C:\xampp\htdocs\PunkeMart-main\PunkeMart\app\views\partials\header.php on line 3
+[06-Dec-2026 04:38:24 Europe/Berlin] PHP Fatal error:  Uncaught TypeError: in_array(): Argument #2 ($haystack) must be of type array, null given in C:\xampp\htdocs\PunkeMart-main\PunkeMart\app\views\partials\header.php:3
+Stack trace:
+#0 C:\xampp\htdocs\PunkeMart-main\PunkeMart\app\views\partials\header.php(3): in_array('home', NULL, true)
+#1 C:\xampp\htdocs\PunkeMart-main\PunkeMart\app\views\HomeView.php(16): require('C:\\xampp\\htdocs...')
+#2 C:\xampp\htdocs\PunkeMart-main\PunkeMart\public\index.php(27): require_once('C:\\xampp\\htdocs...')
+#3 {main}
+  thrown in C:\xampp\htdocs\PunkeMart-main\PunkeMart\app\views\partials\header.php on line 3
+[06-Dec-2026 04:40:54 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\PunkeMart-main\PunkeMart/app/controllers/index_controller.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\PunkeMart-main\PunkeMart\public\index.php on line 17
+[06-Dec-2026 04:40:54 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\PunkeMart-main\PunkeMart/app/controllers/index_controller.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\PunkeMart-main\PunkeMart\public\index.php:17
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\PunkeMart-main\PunkeMart\public\index.php on line 17
+[06-Dec-2026 04:41:09 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\PunkeMart-main\PunkeMart/app/controllers/index_controller.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\PunkeMart-main\PunkeMart\public\index.php on line 17
+[06-Dec-2026 04:41:09 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\PunkeMart-main\PunkeMart/app/controllers/index_controller.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\PunkeMart-main\PunkeMart\public\index.php:17
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\PunkeMart-main\PunkeMart\public\index.php on line 17
+[06-Dec-2026 04:41:14 Europe/Berlin] PHP Warning:  require_once(C:\xampp\htdocs\PunkeMart-main\PunkeMart/app/controllers/index_controller.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\PunkeMart-main\PunkeMart\public\index.php on line 17
+[06-Dec-2026 04:41:14 Europe/Berlin] PHP Fatal error:  Uncaught Error: Failed opening required 'C:\xampp\htdocs\PunkeMart-main\PunkeMart/app/controllers/index_controller.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\PunkeMart-main\PunkeMart\public\index.php:17
+Stack trace:
+#0 {main}
+  thrown in C:\xampp\htdocs\PunkeMart-main\PunkeMart\public\index.php on line 17
+[06-Dec-2026 04:43:58 Europe/Berlin] PHP Warning:  Undefined variable $adminRoutes in C:\xampp\htdocs\PunkeMart-main\PunkeMart\app\views\partials\header.php on line 3
+[06-Dec-2026 04:43:58 Europe/Berlin] PHP Fatal error:  Uncaught TypeError: in_array(): Argument #2 ($haystack) must be of type array, null given in C:\xampp\htdocs\PunkeMart-main\PunkeMart\app\views\partials\header.php:3
+Stack trace:
+#0 C:\xampp\htdocs\PunkeMart-main\PunkeMart\app\views\partials\header.php(3): in_array('home', NULL, true)
+#1 C:\xampp\htdocs\PunkeMart-main\PunkeMart\app\views\HomeView.php(16): require('C:\\xampp\\htdocs...')
+#2 C:\xampp\htdocs\PunkeMart-main\PunkeMart\public\index.php(27): require_once('C:\\xampp\\htdocs...')
+#3 {main}
+  thrown in C:\xampp\htdocs\PunkeMart-main\PunkeMart\app\views\partials\header.php on line 3
+[06-Dec-2026 04:44:20 Europe/Berlin] PHP Warning:  Undefined variable $adminRoutes in C:\xampp\htdocs\PunkeMart-main\PunkeMart\app\views\partials\header.php on line 3
+[06-Dec-2026 04:44:20 Europe/Berlin] PHP Fatal error:  Uncaught TypeError: in_array(): Argument #2 ($haystack) must be of type array, null given in C:\xampp\htdocs\PunkeMart-main\PunkeMart\app\views\partials\header.php:3
+Stack trace:
+#0 C:\xampp\htdocs\PunkeMart-main\PunkeMart\app\views\partials\header.php(3): in_array('home', NULL, true)
+#1 C:\xampp\htdocs\PunkeMart-main\PunkeMart\app\views\HomeView.php(16): require('C:\\xampp\\htdocs...')
+#2 C:\xampp\htdocs\PunkeMart-main\PunkeMart\public\index.php(27): require_once('C:\\xampp\\htdocs...')
+#3 {main}
+  thrown in C:\xampp\htdocs\PunkeMart-main\PunkeMart\app\views\partials\header.php on line 3
+[06-Dec-2026 04:47:22 Europe/Berlin] PHP Warning:  Undefined variable $adminRoutes in C:\xampp\htdocs\PunkeMart-main\PunkeMart\app\views\partials\header.php on line 3
+[06-Dec-2026 04:47:22 Europe/Berlin] PHP Fatal error:  Uncaught TypeError: in_array(): Argument #2 ($haystack) must be of type array, null given in C:\xampp\htdocs\PunkeMart-main\PunkeMart\app\views\partials\header.php:3
+Stack trace:
+#0 C:\xampp\htdocs\PunkeMart-main\PunkeMart\app\views\partials\header.php(3): in_array('home', NULL, true)
+#1 C:\xampp\htdocs\PunkeMart-main\PunkeMart\app\views\HomeView.php(16): require('C:\\xampp\\htdocs...')
+#2 C:\xampp\htdocs\PunkeMart-main\PunkeMart\public\index.php(31): require_once('C:\\xampp\\htdocs...')
+#3 {main}
+  thrown in C:\xampp\htdocs\PunkeMart-main\PunkeMart\app\views\partials\header.php on line 3
+[06-Dec-2026 04:47:32 Europe/Berlin] PHP Warning:  Undefined variable $adminRoutes in C:\xampp\htdocs\PunkeMart-main\PunkeMart\app\views\partials\header.php on line 3
+[06-Dec-2026 04:47:32 Europe/Berlin] PHP Fatal error:  Uncaught TypeError: in_array(): Argument #2 ($haystack) must be of type array, null given in C:\xampp\htdocs\PunkeMart-main\PunkeMart\app\views\partials\header.php:3
+Stack trace:
+#0 C:\xampp\htdocs\PunkeMart-main\PunkeMart\app\views\partials\header.php(3): in_array('home', NULL, true)
+#1 C:\xampp\htdocs\PunkeMart-main\PunkeMart\app\views\HomeView.php(16): require('C:\\xampp\\htdocs...')
+#2 C:\xampp\htdocs\PunkeMart-main\PunkeMart\public\index.php(31): require_once('C:\\xampp\\htdocs...')
+#3 {main}
+  thrown in C:\xampp\htdocs\PunkeMart-main\PunkeMart\app\views\partials\header.php on line 3
