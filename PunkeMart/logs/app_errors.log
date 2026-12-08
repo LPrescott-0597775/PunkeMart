@@ -74,3 +74,42 @@ Stack trace:
 #2 C:\xampp\htdocs\PunkeMart-main\PunkeMart\public\index.php(31): require_once('C:\\xampp\\htdocs...')
 #3 {main}
   thrown in C:\xampp\htdocs\PunkeMart-main\PunkeMart\app\views\partials\header.php on line 3
+[08-Dec-2026 05:03:38 Europe/Berlin] PHP Fatal error:  Uncaught Error: Call to undefined function prepare() in D:\xampp\htdocs\PunkeMart\public\create_user.php:9
+Stack trace:
+#0 {main}
+  thrown in D:\xampp\htdocs\PunkeMart\public\create_user.php on line 9
+[08-Dec-2026 05:04:50 Europe/Berlin] PHP Fatal error:  Uncaught Error: Call to undefined function prepare() in D:\xampp\htdocs\PunkeMart\public\create_user.php:9
+Stack trace:
+#0 {main}
+  thrown in D:\xampp\htdocs\PunkeMart\public\create_user.php on line 9
+[08-Dec-2026 05:09:00 Europe/Berlin] PHP Fatal error:  Uncaught PDOException: SQLSTATE[HY000] [2002] No connection could be made because the target machine actively refused it in D:\xampp\htdocs\PunkeMart\config\Database.php:5
+Stack trace:
+#0 D:\xampp\htdocs\PunkeMart\config\Database.php(5): PDO->__construct('mysql:host=loca...', 'root', Object(SensitiveParameterValue), Array)
+#1 D:\xampp\htdocs\PunkeMart\config\bootstrap.php(23): Database->__construct(Array)
+#2 D:\xampp\htdocs\PunkeMart\public\create_user.php(4): connectDatabase()
+#3 {main}
+  thrown in D:\xampp\htdocs\PunkeMart\config\Database.php on line 5
+[08-Dec-2026 05:18:46 Europe/Berlin] PHP Fatal error:  Uncaught ArgumentCountError: Too few arguments to function LoginController::__construct(), 0 passed in D:\xampp\htdocs\PunkeMart\public\index.php on line 169 and exactly 1 expected in D:\xampp\htdocs\PunkeMart\app\controllers\LoginController.php:8
+Stack trace:
+#0 D:\xampp\htdocs\PunkeMart\public\index.php(169): LoginController->__construct()
+#1 {main}
+  thrown in D:\xampp\htdocs\PunkeMart\app\controllers\LoginController.php on line 8
+[08-Dec-2026 05:20:43 Europe/Berlin] PHP Fatal error:  Uncaught Error: Class "LoginDB" not found in D:\xampp\htdocs\PunkeMart\public\index.php:168
+Stack trace:
+#0 {main}
+  thrown in D:\xampp\htdocs\PunkeMart\public\index.php on line 168
+[08-Dec-2026 05:21:26 Europe/Berlin] PHP Warning:  Undefined variable $loginController in D:\xampp\htdocs\PunkeMart\public\index.php on line 172
+[08-Dec-2026 05:21:26 Europe/Berlin] PHP Fatal error:  Uncaught Error: Call to a member function handleRequest() on null in D:\xampp\htdocs\PunkeMart\public\index.php:172
+Stack trace:
+#0 {main}
+  thrown in D:\xampp\htdocs\PunkeMart\public\index.php on line 172
+[08-Dec-2026 05:24:17 Europe/Berlin] PHP Warning:  Undefined variable $error in D:\xampp\htdocs\PunkeMart\app\views\LoginView.php on line 18
+[08-Dec-2026 05:24:17 Europe/Berlin] PHP Warning:  Undefined variable $error in D:\xampp\htdocs\PunkeMart\app\views\LoginView.php on line 19
+[08-Dec-2026 05:25:09 Europe/Berlin] PHP Warning:  Undefined variable $error in D:\xampp\htdocs\PunkeMart\app\views\LoginView.php on line 19
+[08-Dec-2026 05:25:09 Europe/Berlin] PHP Warning:  Undefined variable $error in D:\xampp\htdocs\PunkeMart\app\views\LoginView.php on line 20
+[08-Dec-2026 05:25:58 Europe/Berlin] PHP Warning:  Undefined variable $error in D:\xampp\htdocs\PunkeMart\app\views\LoginView.php on line 19
+[08-Dec-2026 05:25:58 Europe/Berlin] PHP Warning:  Undefined variable $error in D:\xampp\htdocs\PunkeMart\app\views\LoginView.php on line 20
+[08-Dec-2026 05:26:32 Europe/Berlin] PHP Warning:  Undefined variable $error in D:\xampp\htdocs\PunkeMart\app\views\LoginView.php on line 19
+[08-Dec-2026 05:26:32 Europe/Berlin] PHP Warning:  Undefined variable $error in D:\xampp\htdocs\PunkeMart\app\views\LoginView.php on line 20
+[08-Dec-2026 05:27:03 Europe/Berlin] PHP Warning:  Undefined variable $error in D:\xampp\htdocs\PunkeMart\app\views\LoginView.php on line 19
+[08-Dec-2026 05:27:03 Europe/Berlin] PHP Warning:  Undefined variable $error in D:\xampp\htdocs\PunkeMart\app\views\LoginView.php on line 20

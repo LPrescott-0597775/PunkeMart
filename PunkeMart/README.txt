@@ -75,3 +75,7 @@ Development Notes
 - Checkout is a simulation and does not process real payments.
 - Administrative routes are not yet protected by authentication.
 - PHP error display should be disabled before deployment.
+
+ADMIN PAGES PASSWORD:
+
+PunkeAdmin01

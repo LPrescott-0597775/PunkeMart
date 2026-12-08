@@ -31,11 +31,30 @@ $adminRoutes = [
     'inventory',
     'reorder'
 ];
+$isAdminRoute = in_array($route, $adminRoutes, true);
+// logs out if admin pages are left
+if (isset($_SESSION['user_id']) && !$isAdminRoute && $route !== 'logout') {
+    unset($_SESSION['user_id'], $_SESSION['role'], $_SESSION['logout_token']);
+    session_regenerate_id(true);
+}
+// Protect administrator pages
 
-// TODO (authentication partner):
-// Add session and admin role verification here.
-// Protect all administrative GET and POST requests
-// before allowing the router to process them.
+// Protect administrator pages
+
+$protectedAdminRoutes = ['admin', 'items', 'orders', 'customers', 'inventory', 'reorder'];
+
+if (in_array($route, $protectedAdminRoutes, true)) {
+    if (!isset($_SESSION['user_id'])) {
+        header('Location: ' . BASE_URL . 'index.php?page=login');
+        exit;
+    }
+
+    if (($_SESSION['role'] ?? '') !== 'admin') {
+        http_response_code(403);
+        echo 'Access denied.';
+        exit;
+    }
+}
 
 
 // ---------- DATABASE CONNECTION ----------
@@ -165,8 +184,9 @@ switch ($route) {
         // is implemented.
 
         require_once CONTROLLER_PATH . 'LoginController.php';
-
-        $loginController = new LoginController();
+		require_once MODEL_PATH . 'LoginDB.php';
+		$loginDB = new LoginDB(connectDatabase());
+		$loginController = new LoginController($loginDB);
 
         $page = $loginController->handleRequest();
 
