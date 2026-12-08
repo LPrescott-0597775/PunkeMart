@@ -12,29 +12,27 @@
 </head>
 
 <body>
-<div id="wrapper">
-<?php require PARTIAL_PATH . 'header.php'; ?>
-
-
-<main>
-    <?php // TODO (authentication partner): replace temporary navigation buttons with login form. ?>
-
-    <div class="textContainer">
-
-        <p>Login not available, click below to redirect to either the admin pages, or public pages:</p>
-
-        <div class="redirect-buttons">
-            <a href="<?= BASE_URL ?>index.php?page=admin" class="action-button">Admin</a>
-            <a href="<?= BASE_URL ?>index.php?page=home" class="action-button">Public</a>
-        </div>
-
-    </div>
-
-</main>
-
-<?php require PARTIAL_PATH . 'footer.php'; ?>
-
-</div>
+	<?php require_once PARTIAL_PATH . 'header.php'; ?>
+		<main>
+			<div class="textContainer">
+			<h2>Login</h2>
+			<?php $error = $page['error'] ?? ''; ?>
+			<?php if ($error !== ''): ?>
+				<p><?= esc($error) ?></p>
+			<?php endif; ?>
+			<form method="post" action="<?= BASE_URL ?>index.php?page=login">
+				<p><label for="username">Username</label>
+				<input type="text" name="username" id="username" autocomplete="username" required></p>
+				<p><label for="password">Password</label>
+				<input type="password" name="password" id="password" autocomplete="current-password" required></p>
+				<div class="formActions">
+					<button type="submit">Login</button>
+					<a class="action-button" href="<?= BASE_URL ?>index.php?page=home">Return to Public Site</a>
+				</div>
+			</form>
+			</div>
+		</main>
+	<?php require_once PARTIAL_PATH . 'footer.php'; ?>
 </body>
 
 </html>

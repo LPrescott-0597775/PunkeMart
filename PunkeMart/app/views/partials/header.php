@@ -1,6 +1,11 @@
 <?php
-// Shared navigation. TODO (authentication partner): use session role to show authorized links.
 $isAdminPage = in_array($route, $adminRoutes, true);
+$isLoggedIn = isset($_SESSION['user_id']);
+$isAdmin = $isLoggedIn && (($_SESSION['role'] ?? '') === 'admin');
+
+if ($isLoggedIn) {
+    $_SESSION['logout_token'] ??= bin2hex(random_bytes(32));
+}
 ?>
 <header>
     <?php if ($route !== 'login'): ?>
