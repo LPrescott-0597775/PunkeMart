@@ -165,6 +165,11 @@
     background-color: var(--ice-blue);
 }
 
+/* Highlight inventory items that are running low on stock */
+.order-table tbody tr.low-stock {
+    border: 2px solid #e74c3c;
+    background-color: #fdf2f2;
+}
 
 /* ---------- REORDER TABLE INPUTS ---------- */
 
