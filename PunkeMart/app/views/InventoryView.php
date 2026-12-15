@@ -109,7 +109,7 @@
                     <?php endif; ?>
 
                     <?php foreach ($items as $item): ?>
-                        <tr>
+                        <tr class="<?= $item['stockOnHand'] < 10 ? 'low-stock' : ''; ?>">
                             <td><?= esc($item['itemID']); ?></td>
                             <td><?php if (!empty($item['image'])): ?>
                                 <img src="<?= esc(BASE_URL . ($item['image'] ?: 'assets/images/shop_PLACEHOLDER.png')); ?>"alt="<?= esc($item['itemName']); ?>" class="inventory-image">
