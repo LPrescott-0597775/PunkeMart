@@ -28,6 +28,7 @@ class LoginController
                         session_regenerate_id(true);
                         $_SESSION['user_id'] = $user['user_id'];
                         $_SESSION['role'] = $user['role'];
+                        $_SESSION['logout_token'] = bin2hex(random_bytes(32));
 
                         $page = $user['role'] === 'admin' ? 'admin' : 'home';
                         header('Location: ' . BASE_URL . 'index.php?page=' . $page);

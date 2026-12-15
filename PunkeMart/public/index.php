@@ -31,13 +31,6 @@ $adminRoutes = [
     'inventory',
     'reorder'
 ];
-$isAdminRoute = in_array($route, $adminRoutes, true);
-// logs out if admin pages are left
-if (isset($_SESSION['user_id']) && !$isAdminRoute && $route !== 'logout') {
-    unset($_SESSION['user_id'], $_SESSION['role'], $_SESSION['logout_token']);
-    session_regenerate_id(true);
-}
-// Protect administrator pages
 
 // Protect administrator pages
 
@@ -292,10 +285,37 @@ switch ($route) {
         break;
 
 
-    // TODO (authentication partner):
-    // Add the logout route here.
-    // Validate the logout request and security token,
-    // destroy the session, and redirect to home.
+case 'logout':
+
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+
+            header('Allow: POST');
+
+            http_response_code(405);
+
+            exit;
+
+        }
+
+        if (!isset($_SESSION['logout_token']) ||
+
+            !hash_equals($_SESSION['logout_token'],
+
+                $_POST['logout_token'] ?? '')) {
+
+            http_response_code(403);
+
+            exit;
+
+        }
+
+        $_SESSION = [];
+
+        session_destroy();
+
+        header('Location: ' . BASE_URL . 'index.php?page=home');
+
+        exit;
 
 
     // ---------- INVALID PAGE ----------

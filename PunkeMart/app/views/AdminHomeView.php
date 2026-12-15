@@ -27,6 +27,11 @@
             <a href="<?= BASE_URL ?>index.php?page=customers" class="action-button">View Customers</a>
             <a href="<?= BASE_URL ?>index.php?page=inventory" class="action-button">View Inventory</a>
             <a href="<?= BASE_URL ?>index.php?page=reorder" class="action-button">Re-Order Inventory</a>
+
+            <form method="post" action="<?= BASE_URL ?>index.php?page=logout">
+                <input type="hidden" name="logout_token" value="<?= esc($_SESSION['logout_token'] ?? ''); ?>">
+                <button type="submit" class="action-button">Log Out</button>
+            </form>
         </div>
 
     </div>
